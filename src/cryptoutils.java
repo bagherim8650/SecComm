@@ -15,7 +15,7 @@ import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 
 
-public class cryptoUtils {
+public class CryptoUtils {
 	public static void saveKey(Key key, String path) throws Exception{
 		try(FileOutputStream out = new FileOutputStream(path)){
 			out.write(key.getEncoded());
@@ -41,7 +41,7 @@ public class cryptoUtils {
 		//AES encryption
 		Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
 		cipher.init(Cipher.ENCRYPT_MODE,
-								new SecretKeySpec(aesKey,"AES"),
+								new SecretKeySpec(aesKey, "AES"),
 								new IvParameterSpec(iv));
 		return cipher.doFinal(plaintext);
 	}
@@ -50,7 +50,7 @@ public class cryptoUtils {
 		//AES decryption
 		Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
 		cipher.init(Cipher.DECRYPT_MODE,
-								new SecretKeySpec(aesKey,"AES"),
+								new SecretKeySpec(aesKey, "AES"),
 								new IvParameterSpec(iv));
 		return cipher.doFinal(ciphertext);
 	}

@@ -22,10 +22,10 @@ public class keygen{
     KeyPair receiverKeys = gen.generateKeyPair();
 
     //save keys to files
-    cryptoUtils.saveKey(senderKeys.getPublic(),    "keys/sender_public.key");
-    cryptoUtils.saveKey(senderKeys.getPrivate(),   "keys/sender_private.key");
-    cryptoUtils.saveKey(receiverKeys.getPublic(),  "keys/receiver_public.key");
-    cryptoUtils.saveKey(receiverKeys.getPrivate(), "keys/receiver_private.key");
+    CryptoUtils.saveKey(senderKeys.getPublic(),    "keys/sender_public.key");
+    CryptoUtils.saveKey(senderKeys.getPrivate(),   "keys/sender_private.key");
+    CryptoUtils.saveKey(receiverKeys.getPublic(),  "keys/receiver_public.key");
+    CryptoUtils.saveKey(receiverKeys.getPrivate(), "keys/receiver_private.key");
 
     //print confirmation of successful generation and saving
     System.out.println("Keys generated in keys/ folder:");
