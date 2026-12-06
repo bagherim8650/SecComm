@@ -31,5 +31,12 @@ public class KeyGen{
     System.out.println("  sender_private.key");
     System.out.println("  receiver_public.key");
     System.out.println("  receiver_private.key");
+
+    // After saving, reload each key to confirm it parses
+    CryptoUtils.loadPublicKey("keys/sender_public.key");
+    CryptoUtils.loadPrivateKey("keys/sender_private.key");
+    CryptoUtils.loadPublicKey("keys/receiver_public.key");
+    CryptoUtils.loadPrivateKey("keys/receiver_private.key");
+    System.out.println("All keys reloaded and validated.");
   }
 }
