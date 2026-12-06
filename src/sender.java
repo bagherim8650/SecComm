@@ -4,12 +4,18 @@ plaintext = read(message.txt)
 
 receiverPub = load(receiver_public.key)
 
+senderPriv = load(sender_private.key)
+
 aeskey, iv = random new values
 
-ciphertext = AES_encrypt(aeskey, iv, plaintext)
+ciphertext = aesEncrypt(aeskey, iv, plaintext)
 
-encKey = RSA_encrypt(receiverPub, aeskey)
+encKey = rsaEncrypt(receiverPub, aeskey)
 
 mac = hmac(aeskey, iv + ciphertext)
 
+signature = sign(senderPriv, mac)
+
 write to transmitted_data
+
+print verification

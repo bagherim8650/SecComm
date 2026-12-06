@@ -4,16 +4,24 @@ receiverPriv = load(receiver_private.key)
 
 open(transmitted_data)
 
-read encKey, iv, ciphertext, mac
+read encKey, iv, ciphertext, mac, signature
 
 close(transmitted_data)
 
-aesKey = decrypt(receiverPriv, encKey)
+receiverPriv = loadPrivateKey(receiver_private.key)
+senderPub = loadPublicKey(sender_public.key)
+
+verifySignature(senderPub, mac, signature)
+  abort if failed
+
+aesKey = rsaDecrypt(receiverPriv, encKey)
 
 goodMAC = hmac(aesKey, iv+ciphertext)
 
-if goodMAC != mac
-  failure
+verifyHmac(aesKey, goodMac, mac)
+  abort if failed
 
-plaintext = AES_decrypt(aesKey, iv, ciphertext)
-write to received_message.txt
+plaintext = aesDecrypt(aesKey, iv, ciphertext)
+write plaintext to received_message.txt
+
+print verification
