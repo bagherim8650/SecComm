@@ -1,21 +1,45 @@
-//Sender main program
+import java.io.*;
+import java.security.PrivateKey;
+import java.security.PublicKey;
+import java.security.SecureRandom;
 
-plaintext = read(message.txt)
+public class Sender {
 
-receiverPub = load(receiver_public.key)
+   public static void main(String[] args) throws Exception {
 
-senderPriv = load(sender_private.key)
+      byte[] plaintext;
+      try (FileInputStream fis = new FileInputStream("message.txt")) {
+         plaintext = fis.readAllBytes();
+      }
 
-aeskey, iv = random new values
+      PublicKey  receiverPub = CryptoUtils.loadPublicKey("keys/receiver_public.key");
+      PrivateKey senderPriv  = CryptoUtils.loadPrivateKey("keys/sender_private.key");
 
-ciphertext = aesEncrypt(aeskey, iv, plaintext)
+      SecureRandom rng = new SecureRandom();
+      byte[] aesKey = new byte[32];
+      byte[] iv     = new byte[16];
+      rng.nextBytes(aesKey);
+      rng.nextBytes(iv);
 
-encKey = rsaEncrypt(receiverPub, aeskey)
+      byte[] ciphertext = CryptoUtils.aesEncrypt(aesKey, iv, plaintext);
 
-mac = hmac(aeskey, iv + ciphertext)
+      byte[] encKey = CryptoUtils.rsaEncrypt(receiverPub, aesKey);
 
-signature = sign(senderPriv, mac)
+      byte[] ivAndCiphertext = new byte[iv.length + ciphertext.length];
+      System.arraycopy(iv,         0, ivAndCiphertext, 0,         iv.length);
+      System.arraycopy(ciphertext, 0, ivAndCiphertext, iv.length, ciphertext.length);
+      byte[] mac = CryptoUtils.hmac(aesKey, ivAndCiphertext);
 
-write to transmitted_data
+      byte[] signature = CryptoUtils.sign(senderPriv, mac);
 
-print verification
+      try (FileOutputStream out = new FileOutputStream("transmitted_data")) {
+         out.write(encKey);
+         out.write(iv);
+         out.write(mac);
+         out.write(signature);
+         out.write(ciphertext);
+      }
+
+      System.out.println("Message encrypted and written to transmitted_data.");
+   }
+}
