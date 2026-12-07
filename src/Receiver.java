@@ -40,8 +40,8 @@ public class Receiver {
         in.close();
 
         // load keys
-        PrivateKey receiverPriv = CryptoUtils.loadPrivateKey("receiver_private.key");
-        PublicKey senderPub = CryptoUtils.loadPublicKey("sender_public.key");
+        PrivateKey receiverPriv = CryptoUtils.loadPrivateKey("keys/receiver_private.key");
+        PublicKey senderPub = CryptoUtils.loadPublicKey("keys/sender_public.key");
 
         // verify signature on mac, abort if failed
         if (!CryptoUtils.verifySignature(senderPub, mac, signature)) {
