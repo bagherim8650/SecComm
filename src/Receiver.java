@@ -58,7 +58,9 @@ public class Receiver {
         out.write(plaintext);
         out.close();
 
-        System.out.println(plaintext);
+        System.out.print("Message received: ");
+        System.out.write(plaintext);
+        System.out.println();
 
         System.exit(0);
       } catch (Exception e) {
