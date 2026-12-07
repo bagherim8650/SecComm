@@ -4,13 +4,11 @@
  * to the keys/ folder. Run this once before Sender/Receiver.
  */
 
-package SecComm;
 
 import java.io.File;
 import java.security.KeyPair;
 import java.security.KeyPairGenerator;
 
-import SecComm.CryptoUtils;
 
 public class KeyGen{
   public static void main(String[] args) throws Exception {

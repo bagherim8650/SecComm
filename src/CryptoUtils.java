@@ -1,4 +1,3 @@
-package SecComm;
 
 import java.io.*;
 

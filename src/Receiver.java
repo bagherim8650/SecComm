@@ -1,71 +1,69 @@
-package SecComm;
 
 import java.io.*;
 
 import java.security.PrivateKey;
 import java.security.PublicKey;
 
-import SecComm.CryptoUtils;
 
 //Receiver main program
 
 public class Receiver {
 
-   public static void main(String []args) {
-      try {
-        // load byte arrays into their respective parts
-        byte[] encKey = new byte[256];
-        byte[] iv = new byte[16];
-        byte[] mac = new byte[32];
-        byte[] signature = new byte[256];
-        byte[] ciphertext;
+	public static void main(String []args) {
+			try {
+				// load byte arrays into their respective parts
+				byte[] encKey = new byte[256];
+				byte[] iv = new byte[16];
+				byte[] mac = new byte[32];
+				byte[] signature = new byte[256];
+				byte[] ciphertext;
 
-        FileInputStream in = new FileInputStream("transmitted_data");
-        in.read(encKey);
-        in.read(iv);
-        in.read(mac);
-        in.read(signature);
-        ciphertext = in.readAllBytes();
-        in.close();
+				FileInputStream in = new FileInputStream("transmitted_data");
+				in.read(encKey);
+				in.read(iv);
+				in.read(mac);
+				in.read(signature);
+				ciphertext = in.readAllBytes();
+				in.close();
 
-        // load keys
-        PrivateKey receiverPriv = CryptoUtils.loadPrivateKey("keys/receiver_private.key");
-        PublicKey senderPub = CryptoUtils.loadPublicKey("keys/sender_public.key");
+				// load keys
+				PrivateKey receiverPriv = CryptoUtils.loadPrivateKey("keys/receiver_private.key");
+				PublicKey senderPub = CryptoUtils.loadPublicKey("keys/sender_public.key");
 
-        // verify signature on mac, abort if failed
-        if (!CryptoUtils.verifySignature(senderPub, mac, signature)) {
-          System.out.println("ERROR: Signature failed verification");
-          System.exit(1);
-        }
+				// verify signature on mac, abort if failed
+				if (!CryptoUtils.verifySignature(senderPub, mac, signature)) {
+					System.out.println("ERROR: Signature failed verification");
+					System.exit(1);
+				}
 
-        // decrypt key
-        byte[] aesKey = CryptoUtils.rsaDecrypt(receiverPriv, encKey);
+				// decrypt key
+				byte[] aesKey = CryptoUtils.rsaDecrypt(receiverPriv, encKey);
 
-        // hmac iv+ciphertext, verifyHmac
-        byte[] ivCiphertext = new byte[ciphertext.length + 16];
-        System.arraycopy(iv, 0, ivCiphertext, 0, 16);
-        System.arraycopy(ciphertext, 0, ivCiphertext, 16, ciphertext.length);
+				// hmac iv+ciphertext, verifyHmac
+				byte[] ivCiphertext = new byte[ciphertext.length + 16];
+				System.arraycopy(iv, 0, ivCiphertext, 0, 16);
+				System.arraycopy(ciphertext, 0, ivCiphertext, 16, ciphertext.length);
 
-        if (!CryptoUtils.verifyHmac(aesKey, ivCiphertext, mac)) {
-          System.out.println("ERROR: HMAC failed verification");
-          System.exit(1);
-        }
+				if (!CryptoUtils.verifyHmac(aesKey, ivCiphertext, mac)) {
+					System.out.println("ERROR: HMAC failed verification");
+					System.exit(1);
+				}
 
-        // decrypt plaintext, write to received_message.txt
-        byte[] plaintext = CryptoUtils.aesDecrypt(aesKey, iv, ciphertext);
+				// decrypt plaintext, write to received_message.txt
+				byte[] plaintext = CryptoUtils.aesDecrypt(aesKey, iv, ciphertext);
 
-        FileOutputStream out = new FileOutputStream("received_message.txt");
-        out.write(plaintext);
-        out.close();
+				FileOutputStream out = new FileOutputStream("received_message.txt");
+				out.write(plaintext);
+				out.close();
 
-        System.out.print("Message received: ");
-        System.out.write(plaintext);
-        System.out.println();
+				System.out.print("Message received: ");
+				System.out.write(plaintext);
+				System.out.println();
 
-        System.exit(0);
-      } catch (Exception e) {
-        System.out.print("ERROR: ");
-        System.out.println(e.getMessage());
-      }
-   }
+				System.exit(0);
+			} catch (Exception e) {
+				System.out.print("ERROR: ");
+				System.out.println(e.getMessage());
+			}
+	}
 }
