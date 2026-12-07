@@ -45,7 +45,7 @@ public class Receiver {
 
         // verify signature on mac, abort if failed
         if (!CryptoUtils.verifySignature(senderPub, mac, signature)) {
-          System.out.println("ERROR: Invalid signature");
+          System.out.println("ERROR: Signature failed verification");
           System.exit(1);
         }
 
@@ -57,9 +57,8 @@ public class Receiver {
         System.arraycopy(iv, 0, ivCiphertext, 0, 16);
         System.arraycopy(ciphertext, 0, ivCiphertext, 16, ciphertext.length);
 
-        byte[] goodMac = CryptoUtils.hmac(aesKey, ivCiphertext);
-        if (!CryptoUtils.verifyHmac(aesKey, goodMac, mac)) {
-          System.out.println("ERROR: Invalid HMAC");
+        if (!CryptoUtils.verifyHmac(aesKey, ivCiphertext, mac)) {
+          System.out.println("ERROR: HMAC failed verification");
           System.exit(1);
         }
 
