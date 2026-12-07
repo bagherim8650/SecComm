@@ -1,7 +1,11 @@
+package SecComm;
+
 import java.io.*;
 import java.security.PrivateKey;
 import java.security.PublicKey;
 import java.security.SecureRandom;
+
+import SecComm.CryptoUtils;
 
 public class Sender {
 
